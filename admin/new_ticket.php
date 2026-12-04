@@ -1329,20 +1329,20 @@ function hesk_getCatDescription($id)
                 font-variant-numeric: tabular-nums;
             }
             .voi-table th {
-                font-size: 8.5px !important;
+                font-size: 10px !important;
                 text-transform: uppercase;
-                letter-spacing: 0.01em;
+                letter-spacing: 0.015em;
                 color: #334155;
                 text-align: left;
                 vertical-align: bottom;
-                padding: 6px 4px;
+                padding: 7px 5px;
                 border-bottom: 2px solid #cbd5e1;
                 background: #f8fafc;
                 font-weight: 700;
-                line-height: 1.15;
+                line-height: 1.2;
             }
             .voi-table th small {
-                font-size: 7.5px !important;
+                font-size: 8.5px !important;
                 font-weight: 600;
             }
             .voi-table th.c, .voi-table td.c {
