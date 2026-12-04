@@ -1252,14 +1252,59 @@ function hesk_getCatDescription($id)
                 border: 1px solid #cbd5e1;
                 display: inline-block;
             }
+            .voi-scroll-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 8px;
+            }
             .voi-scroll-hint {
                 font-size: 0.8rem;
                 color: #0c783c;
-                margin-bottom: 8px;
                 font-weight: 600;
                 display: flex;
                 align-items: center;
                 gap: 6px;
+            }
+            .voi-fullscreen-btn {
+                font-family: inherit;
+                font-weight: 600;
+                font-size: 0.8rem;
+                border-radius: 6px;
+                padding: 6px 12px;
+                cursor: pointer;
+                border: 1px solid #0c783c;
+                background: #ffffff;
+                color: #0c783c;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: all 0.15s ease;
+            }
+            .voi-fullscreen-btn:hover {
+                background: #0c783c;
+                color: #ffffff;
+            }
+            .voi-panel.voi-fullscreen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: 99999;
+                margin: 0;
+                border-radius: 0;
+                border: none;
+                overflow-y: auto;
+                padding: 20px 24px;
+                box-sizing: border-box;
+            }
+            .voi-panel.voi-fullscreen .voi-table {
+                min-width: 100%;
             }
             .voi-tbl-wrap {
                 overflow-x: auto;
@@ -1280,21 +1325,25 @@ function hesk_getCatDescription($id)
             .voi-table {
                 border-collapse: collapse;
                 width: 100%;
-                min-width: 1560px;
+                min-width: 1430px;
                 font-variant-numeric: tabular-nums;
             }
             .voi-table th {
-                font-size: 0.72rem;
+                font-size: 10px;
                 text-transform: uppercase;
-                letter-spacing: 0.04em;
+                letter-spacing: 0.02em;
                 color: #334155;
                 text-align: left;
                 vertical-align: bottom;
-                padding: 10px 8px;
+                padding: 8px 6px;
                 border-bottom: 2px solid #cbd5e1;
                 background: #f8fafc;
                 font-weight: 700;
-                line-height: 1.3;
+                line-height: 1.25;
+            }
+            .voi-table th small {
+                font-size: 9px;
+                font-weight: 600;
             }
             .voi-table th.c, .voi-table td.c {
                 background: #fefce8;
@@ -1331,6 +1380,13 @@ function hesk_getCatDescription($id)
             .voi-table td input[type="number"] {
                 text-align: right;
                 font-family: ui-monospace, Menlo, Consolas, monospace;
+                -moz-appearance: textfield;
+                appearance: textfield;
+            }
+            .voi-table td input[type="number"]::-webkit-outer-spin-button,
+            .voi-table td input[type="number"]::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
             }
             .voi-table td input:focus {
                 border-color: #0c783c;
@@ -1518,9 +1574,16 @@ function hesk_getCatDescription($id)
                     <span><span class="voi-flag lo">Short</span> Lands under 1 month supply</span>
                 </div>
 
-                <div class="voi-scroll-hint">
-                    <svg style="width:14px;height:14px;fill:currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-                    <span>Horizontal scroll enabled — scroll sideways on smaller screens to view all 16 columns</span>
+                <div class="voi-scroll-bar">
+                    <div class="voi-scroll-hint">
+                        <svg style="width:14px;height:14px;fill:currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                        <span>Horizontal scroll enabled — scroll sideways on smaller screens to view all 15 columns</span>
+                    </div>
+                    <button type="button" class="voi-fullscreen-btn" id="voi_fullscreen_btn" title="Toggle Full Screen">
+                        <svg id="voi_fs_icon_expand" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+                        <svg id="voi_fs_icon_collapse" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;display:none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4M16 4v4h4M8 20v-4H4M16 20v-4h4"/></svg>
+                        <span id="voi_fs_label">Expand Full Screen</span>
+                    </button>
                 </div>
 
                 <!-- Main Intake Table -->
@@ -1529,7 +1592,6 @@ function hesk_getCatDescription($id)
                         <thead>
                             <tr>
                                 <th class="sticky-col" style="width:190px">Vehicle Model <span style="color:#dc2626">*</span></th>
-                                <th style="width:130px">Trim / Code</th>
                                 <th style="width:110px">Avg Sold / Mo<br><small style="color:#64748b">(last 6 mo)</small></th>
                                 <th style="width:90px">Units in Stock</th>
                                 <th style="width:90px">Units on Order</th>
@@ -1573,11 +1635,6 @@ function hesk_getCatDescription($id)
 
             <script>
             (function() {
-                var sampleData = [
-                    ["Vehicle Model 1", "", 2, 2, 4, 3, 1],
-                    ["Vehicle Model 2", "", 5, 12, 5, 1, 2],
-                    ["Vehicle Model 3", "", 5, 9, 13, 15, 3]
-                ];
                 var tb = document.getElementById('voi_rows');
                 var tot = document.getElementById('voi_tot');
                 var targetInput = document.getElementById('voi_target_months');
@@ -1599,15 +1656,14 @@ function hesk_getCatDescription($id)
                     tr.dataset.id = id;
                     tr.innerHTML = 
                         '<td class="i sticky-col"><input class="voi-m" name="voi_m[]" value="' + (d[0] || '') + '" placeholder="e.g. Model Name"></td>' +
-                        '<td class="i"><input class="voi-t" name="voi_t[]" value="' + (d[1] || '') + '" placeholder="Optional Trim"></td>' +
-                        '<td class="i"><input class="voi-c" name="voi_c[]" type="number" min="0" step="0.1" value="' + (d[2] !== undefined ? d[2] : '') + '"></td>' +
-                        '<td class="i"><input class="voi-d" name="voi_d[]" type="number" min="0" value="' + (d[3] !== undefined ? d[3] : '') + '"></td>' +
-                        '<td class="i"><input class="voi-e" name="voi_e[]" type="number" min="0" value="' + (d[4] !== undefined ? d[4] : '') + '"></td>' +
+                        '<td class="i"><input class="voi-c" name="voi_c[]" type="number" min="0" step="0.1" value="' + (d[1] !== undefined ? d[1] : '') + '"></td>' +
+                        '<td class="i"><input class="voi-d" name="voi_d[]" type="number" min="0" value="' + (d[2] !== undefined ? d[2] : '') + '"></td>' +
+                        '<td class="i"><input class="voi-e" name="voi_e[]" type="number" min="0" value="' + (d[3] !== undefined ? d[3] : '') + '"></td>' +
                         '<td class="c voi-f">0</td>' +
-                        '<td class="i"><input class="voi-g" name="voi_g[]" type="number" min="0" value="' + (d[5] !== undefined ? d[5] : '') + '"></td>' +
+                        '<td class="i"><input class="voi-g" name="voi_g[]" type="number" min="0" value="' + (d[4] !== undefined ? d[4] : '') + '"></td>' +
                         '<td class="c voi-h">0</td>' +
                         '<td class="c voi-i">–</td>' +
-                        '<td class="i"><input class="voi-j" name="voi_j[]" type="number" min="0" step="0.5" value="' + (d[6] !== undefined ? d[6] : '') + '"></td>' +
+                        '<td class="i"><input class="voi-j" name="voi_j[]" type="number" min="0" step="0.5" value="' + (d[5] !== undefined ? d[5] : '') + '"></td>' +
                         '<td class="c voi-k">–</td>' +
                         '<td class="c voi-l">0</td>' +
                         '<td class="i"><input class="voi-q" name="voi_q[]" type="number" min="0" placeholder="= rec."></td>' +
@@ -1695,7 +1751,6 @@ function hesk_getCatDescription($id)
                     var overallGross = S.C > 0 ? f1(S.H / S.C) : '–';
                     tot.innerHTML = 
                         '<td class="sticky-col">TOTAL</td>' +
-                        '<td></td>' +
                         '<td class="c">' + S.C.toFixed(1) + '</td>' +
                         '<td class="c">' + S.D + '</td>' +
                         '<td class="c">' + S.E + '</td>' +
@@ -1764,9 +1819,40 @@ function hesk_getCatDescription($id)
                     clrBtn.style.color = '';
                 };
 
-                // Initialize with sample rows
-                sampleData.forEach(function(row) {
-                    addVoiRow(row);
+                // Initialize with an empty row
+                addVoiRow();
+
+                // Full screen toggle
+                var panel = document.getElementById('voi-form-panel');
+                var fsBtn = document.getElementById('voi_fullscreen_btn');
+                var fsLabel = document.getElementById('voi_fs_label');
+                var fsIconExpand = document.getElementById('voi_fs_icon_expand');
+                var fsIconCollapse = document.getElementById('voi_fs_icon_collapse');
+                function setVoiFullscreen(isFs) {
+                    if (!panel || !fsBtn) return;
+                    if (isFs) {
+                        panel.classList.add('voi-fullscreen');
+                        document.body.style.overflow = 'hidden';
+                        if (fsLabel) fsLabel.textContent = 'Exit Full Screen';
+                        if (fsIconExpand) fsIconExpand.style.display = 'none';
+                        if (fsIconCollapse) fsIconCollapse.style.display = 'inline';
+                    } else {
+                        panel.classList.remove('voi-fullscreen');
+                        document.body.style.overflow = '';
+                        if (fsLabel) fsLabel.textContent = 'Expand Full Screen';
+                        if (fsIconExpand) fsIconExpand.style.display = 'inline';
+                        if (fsIconCollapse) fsIconCollapse.style.display = 'none';
+                    }
+                }
+                if (fsBtn) {
+                    fsBtn.addEventListener('click', function() {
+                        setVoiFullscreen(!panel.classList.contains('voi-fullscreen'));
+                    });
+                }
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && panel && panel.classList.contains('voi-fullscreen')) {
+                        setVoiFullscreen(false);
+                    }
                 });
 
                 // Pre-submit validation and data packaging
@@ -1791,7 +1877,6 @@ function hesk_getCatDescription($id)
                             var model = (tr.querySelector('.voi-m') ? tr.querySelector('.voi-m').value : '').trim();
                             if (!model) return;
 
-                            var trim = (tr.querySelector('.voi-t') ? tr.querySelector('.voi-t').value : '').trim();
                             var v = getRowValues(tr);
                             var comment = (tr.querySelector('.voi-cm') ? tr.querySelector('.voi-cm').value : '').trim();
 
@@ -1801,7 +1886,6 @@ function hesk_getCatDescription($id)
 
                             validRows.push({
                                 model: model,
-                                trim: trim,
                                 avg_sold: v.C,
                                 stock: v.D,
                                 on_order: v.E,

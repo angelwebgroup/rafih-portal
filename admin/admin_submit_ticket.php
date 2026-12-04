@@ -1371,7 +1371,6 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 		for ($i = 0; $i < count($_POST['voi_m']); $i++) {
 			$m = trim(hesk_input($_POST['voi_m'][$i]));
 			if (empty($m)) continue;
-			$t = isset($_POST['voi_t'][$i]) ? trim(hesk_input($_POST['voi_t'][$i])) : '';
 			$c = isset($_POST['voi_c'][$i]) ? floatval($_POST['voi_c'][$i]) : 0;
 			$d = isset($_POST['voi_d'][$i]) ? floatval($_POST['voi_d'][$i]) : 0;
 			$e = isset($_POST['voi_e'][$i]) ? floatval($_POST['voi_e'][$i]) : 0;
@@ -1390,7 +1389,6 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 
 			$rows_data[] = array(
 				'model' => $m,
-				'trim' => $t,
 				'avg_sold' => $c,
 				'stock' => $d,
 				'on_order' => $e,
@@ -1417,7 +1415,6 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 
 	foreach ($rows_data as $row) {
 		$m = htmlspecialchars($row['model']);
-		$t = htmlspecialchars($row['trim']);
 		$c = floatval($row['avg_sold']);
 		$d = floatval($row['stock']);
 		$e = floatval($row['on_order']);
@@ -1446,7 +1443,6 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 
 		$table_rows_html .= '<tr>
 			<td style="border:1px solid #cbd5e1;padding:7px 8px;font-weight:600;color:#0f172a;">' . $m . '</td>
-			<td style="border:1px solid #cbd5e1;padding:7px 8px;color:#475569;">' . ($t ? $t : '–') . '</td>
 			<td style="border:1px solid #cbd5e1;padding:7px 8px;text-align:right;">' . number_format($c, 1) . '</td>
 			<td style="border:1px solid #cbd5e1;padding:7px 8px;text-align:right;">' . $d . '</td>
 			<td style="border:1px solid #cbd5e1;padding:7px 8px;text-align:right;">' . $e . '</td>
@@ -1500,11 +1496,10 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 		</table>
 
 		<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:18px;">
-			<table style="width:100%;min-width:1450px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;">
+			<table style="width:100%;min-width:1330px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;">
 				<thead>
 					<tr style="background:#f1f5f9;color:#334155;text-transform:uppercase;font-size:10.5px;letter-spacing:0.03em;">
 						<th style="padding:9px 8px;border-bottom:2px solid #cbd5e1;text-align:left;">Vehicle Model</th>
-						<th style="padding:9px 8px;border-bottom:2px solid #cbd5e1;text-align:left;">Trim</th>
 						<th style="padding:9px 8px;border-bottom:2px solid #cbd5e1;text-align:right;">Avg Sold</th>
 						<th style="padding:9px 8px;border-bottom:2px solid #cbd5e1;text-align:right;">In Stock</th>
 						<th style="padding:9px 8px;border-bottom:2px solid #cbd5e1;text-align:right;">On Order</th>
@@ -1527,7 +1522,6 @@ if ($tmpvar['category'] == 11 || (isset($hesk_settings['categories'][$tmpvar['ca
 				<tfoot>
 					<tr style="background:#f8fafc;font-weight:bold;border-top:2px solid #cbd5e1;">
 						<td style="padding:9px 8px;border:1px solid #cbd5e1;">TOTAL</td>
-						<td style="padding:9px 8px;border:1px solid #cbd5e1;"></td>
 						<td style="padding:9px 8px;border:1px solid #cbd5e1;text-align:right;">' . number_format($tot_c, 1) . '</td>
 						<td style="padding:9px 8px;border:1px solid #cbd5e1;text-align:right;">' . $tot_d . '</td>
 						<td style="padding:9px 8px;border:1px solid #cbd5e1;text-align:right;">' . $tot_e . '</td>
