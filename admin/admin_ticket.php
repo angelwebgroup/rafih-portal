@@ -1322,6 +1322,7 @@ $options = array(
                     pri.document.write('img { max-height: 40px; }');
                     pri.document.write('div { box-shadow: none !important; }');
                     pri.document.write('div[style*="max-width"] { max-width: 100% !important; padding: 5px !important; margin: 0 !important; }');
+                    pri.document.write('.no-print { display: none !important; }');
                     pri.document.write('</style>');
                     pri.document.write('</head><body>');
                     pri.document.write(content.innerHTML);
@@ -1332,6 +1333,109 @@ $options = array(
                         pri.print();
                     }, 250);
                 }
+                </script>
+                <style>
+                .voi-ticket-fs-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    margin-bottom: 10px;
+                }
+                .voi-ticket-fs-btn {
+                    font-family: inherit;
+                    font-weight: 600;
+                    font-size: 0.8rem;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    cursor: pointer;
+                    border: 1px solid #0c783c;
+                    background: #ffffff;
+                    color: #0c783c;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: all 0.15s ease;
+                }
+                .voi-ticket-fs-btn:hover {
+                    background: #0c783c;
+                    color: #ffffff;
+                }
+                #vehicle-order-intake-content.voi-ticket-fullscreen {
+                    position: fixed !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    bottom: 0 !important;
+                    width: 100vw !important;
+                    height: 100vh !important;
+                    max-width: 100vw !important;
+                    z-index: 99999 !important;
+                    margin: 0 !important;
+                    border-radius: 0 !important;
+                    border: none !important;
+                    overflow-y: auto !important;
+                    padding: 20px 24px !important;
+                    box-sizing: border-box !important;
+                    background: #ffffff !important;
+                }
+                #vehicle-order-intake-content.voi-ticket-fullscreen table[style*="min-width"] {
+                    min-width: 100% !important;
+                }
+                </style>
+                <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    var content = document.getElementById('vehicle-order-intake-content');
+                    if (!content) return;
+                    var tableWrap = null;
+                    var divs = content.querySelectorAll('div');
+                    for (var i = 0; i < divs.length; i++) {
+                        if (divs[i].querySelector('table[style*="min-width"]') || (divs[i].style.overflowX === 'auto' && divs[i].querySelector('table'))) {
+                            tableWrap = divs[i];
+                            break;
+                        }
+                    }
+                    if (!tableWrap) return;
+
+                    var bar = document.createElement('div');
+                    bar.className = 'voi-ticket-fs-bar no-print';
+                    bar.innerHTML = '<button type="button" class="voi-ticket-fs-btn" id="voi_ticket_fs_btn" title="Toggle Full Screen">' +
+                        '<svg id="voi_tfs_icon_expand" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>' +
+                        '<svg id="voi_tfs_icon_collapse" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;display:none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4M16 4v4h4M8 20v-4H4M16 20v-4h4"/></svg>' +
+                        '<span id="voi_tfs_label">Expand Full Screen</span>' +
+                        '</button>';
+                    tableWrap.parentNode.insertBefore(bar, tableWrap);
+
+                    var fsBtn = document.getElementById('voi_ticket_fs_btn');
+                    var fsLabel = document.getElementById('voi_tfs_label');
+                    var iconExpand = document.getElementById('voi_tfs_icon_expand');
+                    var iconCollapse = document.getElementById('voi_tfs_icon_collapse');
+
+                    function setTicketFullscreen(isFs) {
+                        if (isFs) {
+                            content.classList.add('voi-ticket-fullscreen');
+                            document.body.style.overflow = 'hidden';
+                            if (fsLabel) fsLabel.textContent = 'Exit Full Screen';
+                            if (iconExpand) iconExpand.style.display = 'none';
+                            if (iconCollapse) iconCollapse.style.display = 'inline';
+                        } else {
+                            content.classList.remove('voi-ticket-fullscreen');
+                            document.body.style.overflow = '';
+                            if (fsLabel) fsLabel.textContent = 'Expand Full Screen';
+                            if (iconExpand) iconExpand.style.display = 'inline';
+                            if (iconCollapse) iconCollapse.style.display = 'none';
+                        }
+                    }
+
+                    fsBtn.addEventListener('click', function() {
+                        setTicketFullscreen(!content.classList.contains('voi-ticket-fullscreen'));
+                    });
+
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && content.classList.contains('voi-ticket-fullscreen')) {
+                            setTicketFullscreen(false);
+                        }
+                    });
+                });
                 </script>
                 <?php
             }
@@ -2459,6 +2563,109 @@ function copyAllCardsSpreadsheetRows() {
                         } else if (e.which === 27) {
                             $dropdown.removeClass('active');
                             $list.slideUp(150);
+                        }
+                    });
+                });
+                </script>
+                <style>
+                .voi-ticket-fs-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    margin-bottom: 10px;
+                }
+                .voi-ticket-fs-btn {
+                    font-family: inherit;
+                    font-weight: 600;
+                    font-size: 0.8rem;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    cursor: pointer;
+                    border: 1px solid #0c783c;
+                    background: #ffffff;
+                    color: #0c783c;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: all 0.15s ease;
+                }
+                .voi-ticket-fs-btn:hover {
+                    background: #0c783c;
+                    color: #ffffff;
+                }
+                #vehicle-order-intake-content.voi-ticket-fullscreen {
+                    position: fixed !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    bottom: 0 !important;
+                    width: 100vw !important;
+                    height: 100vh !important;
+                    max-width: 100vw !important;
+                    z-index: 99999 !important;
+                    margin: 0 !important;
+                    border-radius: 0 !important;
+                    border: none !important;
+                    overflow-y: auto !important;
+                    padding: 20px 24px !important;
+                    box-sizing: border-box !important;
+                    background: #ffffff !important;
+                }
+                #vehicle-order-intake-content.voi-ticket-fullscreen table[style*="min-width"] {
+                    min-width: 100% !important;
+                }
+                </style>
+                <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    var content = document.getElementById('vehicle-order-intake-content');
+                    if (!content) return;
+                    var tableWrap = null;
+                    var divs = content.querySelectorAll('div');
+                    for (var i = 0; i < divs.length; i++) {
+                        if (divs[i].querySelector('table[style*="min-width"]') || (divs[i].style.overflowX === 'auto' && divs[i].querySelector('table'))) {
+                            tableWrap = divs[i];
+                            break;
+                        }
+                    }
+                    if (!tableWrap) return;
+
+                    var bar = document.createElement('div');
+                    bar.className = 'voi-ticket-fs-bar no-print';
+                    bar.innerHTML = '<button type="button" class="voi-ticket-fs-btn" id="voi_ticket_fs_btn" title="Toggle Full Screen">' +
+                        '<svg id="voi_tfs_icon_expand" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>' +
+                        '<svg id="voi_tfs_icon_collapse" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;display:none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4M16 4v4h4M8 20v-4H4M16 20v-4h4"/></svg>' +
+                        '<span id="voi_tfs_label">Expand Full Screen</span>' +
+                        '</button>';
+                    tableWrap.parentNode.insertBefore(bar, tableWrap);
+
+                    var fsBtn = document.getElementById('voi_ticket_fs_btn');
+                    var fsLabel = document.getElementById('voi_tfs_label');
+                    var iconExpand = document.getElementById('voi_tfs_icon_expand');
+                    var iconCollapse = document.getElementById('voi_tfs_icon_collapse');
+
+                    function setTicketFullscreen(isFs) {
+                        if (isFs) {
+                            content.classList.add('voi-ticket-fullscreen');
+                            document.body.style.overflow = 'hidden';
+                            if (fsLabel) fsLabel.textContent = 'Exit Full Screen';
+                            if (iconExpand) iconExpand.style.display = 'none';
+                            if (iconCollapse) iconCollapse.style.display = 'inline';
+                        } else {
+                            content.classList.remove('voi-ticket-fullscreen');
+                            document.body.style.overflow = '';
+                            if (fsLabel) fsLabel.textContent = 'Expand Full Screen';
+                            if (iconExpand) iconExpand.style.display = 'inline';
+                            if (iconCollapse) iconCollapse.style.display = 'none';
+                        }
+                    }
+
+                    fsBtn.addEventListener('click', function() {
+                        setTicketFullscreen(!content.classList.contains('voi-ticket-fullscreen'));
+                    });
+
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && content.classList.contains('voi-ticket-fullscreen')) {
+                            setTicketFullscreen(false);
                         }
                     });
                 });
