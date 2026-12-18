@@ -1568,8 +1568,6 @@ function hesk_getCatDescription($id)
 
                 <!-- Legend -->
                 <div class="voi-legend">
-                    <span><i class="voi-sw" style="background:#f0fdf4"></i> You enter</span>
-                    <span><i class="voi-sw" style="background:#fefce8"></i> Calculated</span>
                     <span><span class="voi-flag hi">Over</span> Over target (needs comment)</span>
                     <span><span class="voi-flag lo">Short</span> Lands under 1 month supply</span>
                 </div>
